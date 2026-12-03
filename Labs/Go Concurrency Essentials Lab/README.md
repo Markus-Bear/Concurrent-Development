@@ -39,3 +39,11 @@ go run signalling.go
 missing package, run `go mod tidy` first.
 
 Requires Go 1.22 or later.
+
+## Documentation
+
+See [DOCUMENTATION.md](DOCUMENTATION.md) for how each solution works, why it can't deadlock and why it's fair.
+
+## GitHub
+
+https://github.com/Markus-Bear/Concurrent-Development/tree/main/Labs/Go%20Concurrency%20Essentials%20Lab

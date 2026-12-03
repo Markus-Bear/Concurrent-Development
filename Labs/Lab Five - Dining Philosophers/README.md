@@ -23,3 +23,11 @@ go run dinPhil.go
 The philosophers loop forever. Press `Ctrl+C` to stop.
 
 Requires Go 1.22 or later.
+
+## Documentation
+
+See [DOCUMENTATION.md](DOCUMENTATION.md) for how each solution works, why it can't deadlock and why it's fair.
+
+## GitHub
+
+https://github.com/Markus-Bear/Concurrent-Development/tree/main/Labs/Lab%20Five%20-%20Dining%20Philosophers

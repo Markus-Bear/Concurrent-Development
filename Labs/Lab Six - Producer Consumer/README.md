@@ -23,3 +23,11 @@ go run producerConsumer.go
 Results print in a different order each run.
 
 Requires Go 1.22 or later.
+
+## Documentation
+
+See [DOCUMENTATION.md](DOCUMENTATION.md) for how each solution works, why it can't deadlock and why it's fair.
+
+## GitHub
+
+https://github.com/Markus-Bear/Concurrent-Development/tree/main/Labs/Lab%20Six%20-%20Producer%20Consumer
