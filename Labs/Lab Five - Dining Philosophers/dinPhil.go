@@ -1,5 +1,6 @@
-//dinPhil.go Template Code
+//dinPhil.go
 //Copyright (C) 2024 Dr. Joseph Kehoe
+//Copyright (C) 2026 Mark Mukiiza
 
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -19,7 +20,8 @@
 // Created on 21/10/2024
 // Modified by: Mark Mukiiza (c00166672@setu.ie)
 // Description:
-// Dining Philosophers Template Code
+// Dining Philosophers with channels as forks. A footman lets only
+// 4 sit at once, which prevents deadlock.
 // Issues:
 // MISSING:
 // 1. Readme (Fixed)
@@ -55,9 +57,8 @@ func eat(index int) {
 
 // sit at the table, then pick up left fork then right fork
 func getForks(index int, forks map[int]chan bool, footman chan bool) {
-	//FOOTMAN: only 4 can sit at once, so at least one can always get both forks and deadlock can't happen
 	footman <- true //take a seat, blocks if 4 are already seated
-	//FORKS: sending fills the fork's channel, which picks it up, and blocks if a neighbour holds it
+	//FORKS: sending fills the fork's channel, which picks it up and blocks if a neighbour holds it
 	forks[index] <- true
 	forks[(index+1)%5] <- true
 }
@@ -88,7 +89,6 @@ func main() {
 	philCount := 5
 	wg.Add(philCount)
 
-	//FORKS: each fork is a channel with room for one item
 	forks := make(map[int]chan bool)
 	for k := range philCount {
 		forks[k] = make(chan bool, 1) //buffer of 1: only one philosopher can hold a fork

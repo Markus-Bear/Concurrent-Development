@@ -1,5 +1,6 @@
-//semaphore.go Template Code
+//semaphore.go
 //Copyright (C) 2024 Dr. Joseph Kehoe
+//Copyright (C) 2026 Mark Mukiiza
 
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -18,6 +19,11 @@
 // Author: Joseph Kehoe (Joseph.Kehoe@setu.ie)
 // Created on 30/9/2024
 // Modified by: Mark Mukiiza (c00166672@setu.ie)
+// Description:
+// A counting semaphore built from a buffered channel.
+// 20 tasks run with at most 5 at a time.
+// Issues:
+// None I hope
 // --------------------------------------------
 package main
 
@@ -62,8 +68,7 @@ func main() {
 			defer wg.Done()
 			//semaphore <- struct{}{}
 			//defer func() { <-semaphore }()
-			//SEMAPHORE: only 5 routines can get past Acquire at once, the rest block here until a slot is released
-			Acquire(semaphore)
+			Acquire(semaphore) //blocks while 5 tasks are running
 			defer Release(semaphore)
 
 			// Simulate a task

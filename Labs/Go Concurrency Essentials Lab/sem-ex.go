@@ -1,5 +1,6 @@
-//sem-ex.go Template Code
+//sem-ex.go
 //Copyright (C) 2024 Dr. Joseph Kehoe
+//Copyright (C) 2026 Mark Mukiiza
 
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -18,6 +19,11 @@
 // Author: Joseph Kehoe (Joseph.Kehoe@setu.ie)
 // Created on 30/9/2024
 // Modified by: Mark Mukiiza (c00166672@setu.ie)
+// Description:
+// A worker pool that uses a weighted semaphore to limit how many
+// goroutines run at once.
+// Issues:
+// None I hope
 //--------------------------------------------
 
 package main
@@ -49,7 +55,6 @@ func main() {
 	for i := range out {
 		// When maxWorkers goroutines are in flight, Acquire blocks until one of the
 		// workers finishes.
-		//SEMAPHORE: each permit is one running worker, so at most maxWorkers run at once
 		if err := sem.Acquire(ctx, 1); err != nil {
 			log.Printf("Failed to acquire semaphore: %v", err)
 			break
@@ -66,7 +71,6 @@ func main() {
 	//
 	// If you are already waiting for the workers by some other means (such as an
 	// errgroup.Group), you can omit this final Acquire call.
-	//SEMAPHORE: all the permits are only free once every worker has finished
 	if err := sem.Acquire(ctx, int64(maxWorkers)); err != nil {
 		log.Printf("Failed to acquire semaphore: %v", err)
 	}

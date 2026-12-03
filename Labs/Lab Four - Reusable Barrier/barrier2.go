@@ -1,5 +1,6 @@
-//Barrier.go Template Code
+//barrier2.go
 //Copyright (C) 2024 Dr. Joseph Kehoe
+//Copyright (C) 2026 Mark Mukiiza
 
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -19,11 +20,13 @@
 // Created on 30/9/2024
 // Modified by: Mark Mukiiza (c00166672@setu.ie)
 // Description:
-// A simple barrier implemented using mutex and unbuffered channel
+// A reusable two phase barrier using an atomic counter and two
+// unbuffered channels, run for 3 rounds.
 // Issues:
 // None I hope
-//1. Change mutex to atomic variable
-//2. Make it a reusable barrier
+// Done:
+// 1. Changed mutex to atomic variable
+// 2. Made it a reusable barrier
 //--------------------------------------------
 
 package main
@@ -43,7 +46,6 @@ func doStuff(goNum int, arrived *atomic.Int32, max int32, wg *sync.WaitGroup, fi
 		time.Sleep(time.Second)
 		fmt.Println("Part A", goNum)
 		//wait here until everyone has completed part A
-		//BARRIER PHASE 1: the last routine to arrive opens the first gate for the others
 		if arrived.Add(1) == max { //Add returns the new value, so only one routine sees max
 			for range max - 1 { //last to arrive lets the others through
 				firstGate <- true
@@ -54,7 +56,6 @@ func doStuff(goNum int, arrived *atomic.Int32, max int32, wg *sync.WaitGroup, fi
 		fmt.Println("PartB", goNum)
 		//wait here until everyone has finished part B
 		//stops a fast routine looping round and using up a part A signal
-		//BARRIER PHASE 2: the last routine to finish opens the second gate, this is what makes it reusable
 		if arrived.Add(-1) == 0 { //last to leave lets the others through
 			for range max - 1 {
 				secondGate <- true

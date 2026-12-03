@@ -1,5 +1,6 @@
-//barrierStruct.go Template Code
+//barrierStruct.go
 //Copyright (C) 2024 Dr. Joseph Kehoe
+//Copyright (C) 2026 Mark Mukiiza
 
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -18,6 +19,11 @@
 // Author: Joseph Kehoe (Joseph.Kehoe@setu.ie)
 // Created on 30/9/2024
 // Modified by: Mark Mukiiza (c00166672@setu.ie)
+// Description:
+// A barrier wrapped in its own data type with a wait() method,
+// used by 5 goroutines.
+// Issues:
+// Single use: count is never reset, so it can't be used in a loop
 // --------------------------------------------
 package main
 
@@ -50,21 +56,16 @@ func createBarrier(N int) barrier {
 // Method belonging to barrier data type
 // Blocks until everyone reaches this point then lets everyone continue
 func (b *barrier) wait() {
-	//BARRIER: count arrivals under the mutex
 	b.theLock.Lock()
 	b.count++
 	if b.count == b.total {
 		b.theLock.Unlock()
-		fmt.Println("here")
-		//BARRIER: the last routine to arrive receives once from each waiting routine, releasing them
 		for _ = range b.total - 1 {
-			<-b.theChan
+			<-b.theChan //release one waiting routine
 		}
 	} else {
-		fmt.Println(b.count)
 		b.theLock.Unlock()
-		//BARRIER: every other routine blocks here until the last one arrives and receives
-		b.theChan <- true
+		b.theChan <- true //blocks until the last routine arrives
 	}
 } //wait
 
@@ -76,7 +77,6 @@ func WorkWithRendezvous(wg *sync.WaitGroup, Num int, theBarrier *barrier) bool {
 	time.Sleep(X * time.Second) //wait random time amount
 	fmt.Println("Part A", Num)
 	//Rendezvous here
-	//BARRIER: every routine stops here until all have done Part A
 	theBarrier.wait()
 	fmt.Println("PartB", Num)
 	wg.Done()

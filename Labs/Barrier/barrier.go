@@ -1,5 +1,6 @@
-//Barrier.go Template Code
+//barrier.go
 //Copyright (C) 2024 Dr. Joseph Kehoe
+//Copyright (C) 2026 Mark Mukiiza
 
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -18,8 +19,11 @@
 // Author: Joseph Kehoe (Joseph.Kehoe@setu.ie)
 // Created on 30/9/2024
 // Modified by: Mark Mukiiza (c00166672@setu.ie)
+// Description:
+// A simple barrier for 10 goroutines using a Mutex and a Semaphore.
+// Every goroutine finishes Part A before any starts Part B.
 // Issues:
-// The barrier is not implemented!
+// Single use: it can't be reused in a loop (see Lab Four)
 //--------------------------------------------
 
 package main
@@ -41,14 +45,12 @@ func doStuff(goNum int, arrived *int, max int, wg *sync.WaitGroup, theLock *sync
 	time.Sleep(time.Second)
 	fmt.Println("Part A", goNum)
 	//we wait here until everyone has completed part A
-	//BARRIER: count arrivals under the mutex, the last routine to arrive opens the semaphore
 	theLock.Lock()
 	*arrived++
 	if *arrived == max { //last to arrive opens the lock
 		sem.Release(1)
 	}
 	theLock.Unlock()
-	//BARRIER: turnstile, everyone blocks here until it opens, then each routine lets the next through
 	sem.Acquire(ctx, 1) //lock: wait here until it is opened
 	sem.Release(1)      //then let the next goroutine through
 	fmt.Println("PartB", goNum)
@@ -66,7 +68,6 @@ func main() {
 	//we will need some of these
 	ctx := context.TODO()
 	var theLock sync.Mutex
-	//BARRIER: the semaphore is the turnstile, so it has to start locked
 	sem := semaphore.NewWeighted(int64(totalRoutines))
 	sem.Acquire(ctx, int64(totalRoutines)) //take every permit so the lock starts locked (value 0)
 	for i := range totalRoutines {         //create the go Routines here

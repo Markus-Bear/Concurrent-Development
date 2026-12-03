@@ -1,5 +1,6 @@
-//atomic.go Template Code
+//atomic.go
 //Copyright (C) 2024 Dr. Joseph Kehoe
+//Copyright (C) 2026 Mark Mukiiza
 
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -18,6 +19,11 @@
 // Author: Joseph Kehoe (Joseph.Kehoe@setu.ie)
 // Created on 30/9/2024
 // Modified by: Mark Mukiiza (c00166672@setu.ie)
+// Description:
+// 10 goroutines add to a shared total using an atomic counter
+// instead of a lock.
+// Issues:
+// None I hope
 // --------------------------------------------
 package main
 
@@ -33,7 +39,6 @@ import (
 // addsAtomic adds 1 to the shared total n times using an atomic add
 func addsAtomic(n int, total *atomic.Int64, wg *sync.WaitGroup) bool {
 	for i := 0; i < n; i++ {
-		//ATOMIC: the update happens as one step, so routines can't lose each other's updates
 		total.Add(1) //atomic add so no lock needed.
 	}
 	wg.Done() //let waitgroup know we have finished

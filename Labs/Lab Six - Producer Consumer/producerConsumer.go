@@ -55,12 +55,11 @@ func consume(t Task) int {
 
 // worker takes tasks from the buffer until it is closed and empty or done is closed
 func worker(id int, done <-chan struct{}, tasks <-chan Task, results chan<- Result) {
-	//CONSUMER: each worker repeatedly takes a task from the buffer, blocking while it is empty
 	for {
 		select {
 		case <-done:
 			return
-		case t, ok := <-tasks:
+		case t, ok := <-tasks: //take a task, blocks while the buffer is empty
 			if !ok { //producer has finished and the buffer is empty
 				return
 			}
@@ -103,7 +102,6 @@ func main() {
 	const workers = 4
 	results, _ := startWorkerPool(workers, done, tasks)
 
-	//PRODUCER: adds tasks to the buffer, blocking while it is full
 	go func() { //the producer
 		defer close(tasks) //tells the workers no more tasks are coming
 		for i := 1; i <= 20; i++ {

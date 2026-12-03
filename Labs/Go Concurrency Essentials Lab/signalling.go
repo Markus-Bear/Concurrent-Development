@@ -1,5 +1,6 @@
-//signalling.go Template Code
+//signalling.go
 //Copyright (C) 2024 Dr. Joseph Kehoe
+//Copyright (C) 2026 Mark Mukiiza
 
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -18,6 +19,11 @@
 // Author: Joseph Kehoe (Joseph.Kehoe@setu.ie)
 // Created on 30/9/2024
 // Modified by: Mark Mukiiza (c00166672@setu.ie)
+// Description:
+// Two goroutines signal each other through an unbuffered channel,
+// so both finish Part A before either starts Part B.
+// Issues:
+// None I hope
 // --------------------------------------------
 package main
 
@@ -39,8 +45,7 @@ func main() {
 	doStuffOne := func() bool {
 		fmt.Println("StuffOne - Part A")
 		//wait here
-		//SIGNALLING: unbuffered send, blocks until StuffTwo is ready to receive
-		barrier <- true
+		barrier <- true //blocks until StuffTwo receives
 		fmt.Println("StuffOne - PartB")
 		wg.Done()
 		return true
@@ -51,8 +56,7 @@ func main() {
 		fmt.Println("StuffTwo - Part A")
 		//wait here
 
-		//SIGNALLING: unbuffered receive, blocks until StuffOne has sent
-		<-barrier
+		<-barrier //blocks until StuffOne sends
 		fmt.Println("StuffTwo - PartB")
 		wg.Done()
 		return true
@@ -60,6 +64,6 @@ func main() {
 	wg.Add(2)
 	go doStuffOne()
 	go doStuffTwo()
-	wg.Wait() //wait here until everyone (10 go routines) is done
+	wg.Wait() //wait here until everyone (2 go routines) is done
 
 }

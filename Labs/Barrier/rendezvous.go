@@ -1,5 +1,6 @@
-//rendezvous.go Template Code
+//rendezvous.go
 //Copyright (C) 2024 Dr. Joseph Kehoe
+//Copyright (C) 2026 Mark Mukiiza
 
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -18,6 +19,11 @@
 // Author: Joseph Kehoe (Joseph.Kehoe@setu.ie)
 // Created on 30/9/2024
 // Modified by: Mark Mukiiza (c00166672@setu.ie)
+// Description:
+// A barrier for 10 goroutines using two unbuffered channels,
+// with main acting as the coordinator.
+// Issues:
+// None I hope
 //--------------------------------------------
 
 package main
@@ -39,7 +45,6 @@ func WorkWithRendezvous(wg *sync.WaitGroup, Num int, barrier chan bool, release 
 	time.Sleep(X * time.Second) //wait random time amount
 	fmt.Println("Part A", Num)
 	//Rendezvous here
-	//RENDEZVOUS: each routine reports its arrival to main, then waits to be released
 	barrier <- true //signal main that this goroutine has arrived
 	<-release       //block until main releases everyone
 	fmt.Println("PartB", Num)
@@ -58,7 +63,6 @@ func main() {
 	for N := range threadCount {
 		go WorkWithRendezvous(&wg, N, barrier, release)
 	}
-	//RENDEZVOUS: main is the meeting point, nobody is released until everyone has arrived
 	//wait until all goroutines have arrived
 	for range threadCount {
 		<-barrier
